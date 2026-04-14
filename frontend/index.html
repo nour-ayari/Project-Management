@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart BioSample AI — Sprint 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="4" fill="white" opacity="0.9"/>
+            <path d="M10 2v3M10 15v3M2 10h3M15 10h3" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="10" cy="10" r="8" stroke="white" stroke-width="1" opacity="0.35"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Smart BioSample AI</div>
+          <div class="brand-sub">Validation Platform</div>
+        </div>
+      </div>
+      <div class="sprint-badge">Sprint 1 · v0.1.0</div>
+    </div>
+
+    <!-- Metrics Row -->
+    <div class="metrics-row">
+      <div class="metric teal">
+        <div class="metric-label">Total Samples</div>
+        <div class="metric-val" id="m-total">0</div>
+        <div class="metric-sub">imported</div>
+      </div>
+      <div class="metric amber">
+        <div class="metric-label">Pending</div>
+        <div class="metric-val" id="m-pending">0</div>
+        <div class="metric-sub">awaiting review</div>
+      </div>
+      <div class="metric green">
+        <div class="metric-label">Approved</div>
+        <div class="metric-val" id="m-approved">0</div>
+        <div class="metric-sub">validated</div>
+      </div>
+      <div class="metric red">
+        <div class="metric-label">Rejected</div>
+        <div class="metric-val" id="m-rejected">0</div>
+        <div class="metric-sub">flagged</div>
+      </div>
+    </div>
+
+    <!-- Main Two-Column Layout -->
+    <div class="two-col">
+
+      <!-- Upload Panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Import</span>
+          <span class="tag">Data ingestion</span>
+        </div>
+        <div class="panel-body">
+
+          <div class="upload-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+            <div class="upload-icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path d="M9 11V4M9 4L6.5 6.5M9 4l2.5 2.5" stroke="#8ba3bc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3 13.5h12" stroke="#8ba3bc" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="upload-main">Drop file or click to browse</div>
+            <div class="upload-sub">Structured or scanned biosample data</div>
+            <div class="file-types">
+              <span class="tag">CSV</span>
+              <span class="tag">XLSX</span>
+              <span class="tag">DOCX</span>
+              <span class="tag">PNG</span>
+              <span class="tag">JPG</span>
+              <span class="tag">PDF</span>
+            </div>
+          </div>
+
+          <input type="file" id="fileInput" accept=".csv,.xlsx,.xls,.docx,.png,.jpg,.jpeg,.pdf,.gif,.tiff" />
+          <div id="selectedFile" class="selected-file"></div>
+
+          <button class="btn btn-primary" id="uploadBtn">Upload &amp; Process</button>
+
+          <div class="ocr-notice">
+            <div class="ocr-dot"></div>
+            <span class="ocr-text">OCR engine active — image forms are automatically transcribed</span>
+          </div>
+
+          <div class="result-log" id="uploadResult">
+            <span class="log-line info">// awaiting upload...</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Samples Panel -->
+      <div class="panel samples-panel">
+        <div class="panel-header">
+          <span class="panel-title">Sample Queue</span>
+          <button class="refresh-btn" id="refreshBtn">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M10.5 6A4.5 4.5 0 112.25 3.75" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M2.25 1.5v2.25h2.25" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Refresh
+          </button>
+        </div>
+        <div class="panel-body">
+          <div class="samples-list" id="samples">
+            <div class="no-samples">
+              <div class="no-samples-icon">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <rect x="3" y="3" width="12" height="12" rx="2" stroke="#4a6785" stroke-width="1.2"/>
+                  <path d="M6 9h6M6 12h4" stroke="#4a6785" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              No samples imported yet
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
